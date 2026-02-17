@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1366, initial-scale=0.3, maximum-scale=1.0, user-scalable=yes">
+    <title>Classic Tiffin by Navovia - Premium Tiffin Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <!-- Header/Navbar -->
+    <header class="bg-gradient-to-r from-green-700 to-green-600 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold flex items-center">
+                <i class="fas fa-utensils mr-2 animate-spin-slow"></i>
+                <span class="truncate">Classic Tiffin by Navovia</span>
+            </h1>
+            <div class="hidden md:flex items-center">
+                <a href="#plans" class="mx-2 hover:underline animate-pulse-slow">Plans</a>
+                <a href="#menu" class="mx-2 hover:underline animate-pulse-slow">Menu</a>
+                <a href="#contact" class="mx-2 hover:underline animate-pulse-slow">Contact</a>
+                <a href="https://wa.me/message/VDQZDLE2MKBMH1" target="_blank" class="ml-4 bg-white text-green-700 px-4 py-2 rounded-full hover:bg-green-100 flex items-center shadow-md animate-bounce-slow">
+                    <i class="fab fa-whatsapp mr-2 text-green-600"></i>Chat with Us
+                </a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-green-700 mt-2 p-2 rounded-lg hidden">
+            <a href="#plans" class="block py-2 hover:bg-green-500 px-2 rounded" onclick="toggleMobileMenu()">Plans</a>
+            <a href="#menu" class="block py-2 hover:bg-green-500 px-2 rounded" onclick="toggleMobileMenu()">Menu</a>
+            <a href="#contact" class="block py-2 hover:bg-green-500 px-2 rounded" onclick="toggleMobileMenu()">Contact</a>
+            <a href="https://wa.me/message/VDQZDLE2MKBMH1" target="_blank" class="block mt-2 bg-white text-green-700 px-4 py-2 rounded hover:bg-gray-100 text-center">
+                <i class="fab fa-whatsapp mr-2"></i>Chat with Us
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Hero Section with Enhanced Animations -->
+        <section class="hero-section bg-gradient-to-r from-green-600 via-green-500 to-yellow-500 text-white py-16 md:py-24 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <i class="fas fa-utensils absolute text-8xl top-10 left-10 animate-float"></i>
+                <i class="fas fa-motorcycle absolute text-7xl bottom-10 right-10 animate-scooter"></i>
+                <i class="fas fa-hamburger absolute text-6xl top-20 right-20 animate-spin-slow"></i>
+                <i class="fas fa-apple-alt absolute text-5xl bottom-20 left-20 animate-bounce-slow"></i>
+                <i class="fas fa-carrot absolute text-6xl top-40 left-40 animate-pulse"></i>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 animate-fade-in-down">Fresh Meals, Delivered Daily</h2>
+                <p class="text-lg md:text-2xl mb-8 opacity-90 animate-fade-in-up">Choose your plan and enjoy home-style food</p>
+                <div class="flex flex-row justify-center space-x-4 animate-fade-in">
+                    <a href="#plans" class="bg-white text-green-700 px-6 py-3 rounded-full font-bold hover:bg-green-100 transform transition hover:scale-110 hover:animate-pulse-strong">View Plans</a>
+                    <a href="#menu" class="bg-yellow-500 text-white px-6 py-3 rounded-full font-bold hover:bg-yellow-600 transform transition hover:scale-110 hover:animate-pulse-strong">Today's Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Menu Section -->
+        <section id="menu" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 animate-fade-in-down">Today's Fresh Menu</h2>
+                <p class="text-center text-gray-600 mb-8 animate-fade-in">Click below to view complete menu</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+                    <!-- Breakfast Card -->
+                    <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105 hover:rotate-1 animate-slide-in-left hover:animate-tada">
+                        <div class="bg-gradient-to-r from-orange-400 to-orange-500 p-6 relative overflow-hidden">
+                            <i class="fas fa-sun text-white text-4xl mb-2 animate-sunrise"></i>
+                            <div class="absolute top-0 right-0 w-20 h-20 bg-yellow-300 rounded-full opacity-20 animate-ping"></div>
+                            <h3 class="text-2xl font-bold text-white">Breakfast</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-700 text-lg mb-4" id="todays-breakfast">Loading...</p>
+                            <a href="https://example.com/breakfast-menu" target="_blank" class="block w-full bg-orange-500 text-white py-3 rounded-lg font-bold hover:bg-orange-600 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
+                                <i class="fas fa-external-link-alt mr-2 animate-pulse"></i>View Full Breakfast Menu
+                            </a>
+                            <p class="text-sm text-gray-500 mt-2 animate-fade-in">7:00 AM - 9:00 AM</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Lunch Card -->
+                    <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105 hover:rotate-1 animate-slide-in-up hover:animate-tada">
+                        <div class="bg-gradient-to-r from-green-600 to-green-700 p-6 relative overflow-hidden">
+                            <i class="fas fa-laptop-house text-white text-4xl mb-2 animate-office-lunch"></i>
+                            <div class="absolute bottom-0 left-0 w-16 h-16 bg-green-300 rounded-full opacity-20 animate-bounce"></div>
+                            <h3 class="text-2xl font-bold text-white">Lunch</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-700 text-lg mb-4" id="todays-lunch">Loading...</p>
+                            <a href="https://example.com/lunch-menu" target="_blank" class="block w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
+                                <i class="fas fa-external-link-alt mr-2 animate-pulse"></i>View Full Lunch Menu
+                            </a>
+                            <p class="text-sm text-gray-500 mt-2 animate-fade-in">12:00 PM - 2:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Dinner Card -->
+                    <div class="menu-card bg-white rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105 hover:rotate-1 animate-slide-in-right hover:animate-tada">
+                        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-6 relative overflow-hidden">
+                            <i class="fas fa-moon text-white text-4xl mb-2 animate-moon-glow"></i>
+                            <i class="fas fa-star absolute top-2 right-2 text-yellow-300 text-xs animate-twinkle"></i>
+                            <i class="fas fa-star absolute bottom-2 left-2 text-yellow-300 text-xs animate-twinkle-delay"></i>
+                            <h3 class="text-2xl font-bold text-white">Dinner</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-700 text-lg mb-4" id="todays-dinner">Loading...</p>
+                            <a href="https://example.com/dinner-menu" target="_blank" class="block w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
+                                <i class="fas fa-external-link-alt mr-2 animate-pulse"></i>View Full Dinner Menu
+                            </a>
+                            <p class="text-sm text-gray-500 mt-2 animate-fade-in">7:00 PM - 9:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
+        <section id="plans" class="py-16 bg-gradient-to-b from-gray-50 to-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 animate-fade-in-down">Our Subscription Plans</h2>
+                <p class="text-center text-gray-600 mb-12 animate-fade-in">Choose the plan that fits your lifestyle</p>
+                
+                <!-- Plan Cards Container - 3 cards side by side -->
+                <div id="plans-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+                    <!-- Plans will be loaded dynamically -->
+                </div>
+                
+                <!-- Plan Details (Shown after selection) -->
+                <div id="selected-plan-details" class="mt-12 hidden animate-fade-in-up">
+                    <!-- Details will be shown here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Comparison Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 animate-fade-in-down">Compare Plans</h2>
+                
+                <div class="overflow-x-auto animate-slide-in-up">
+                    <table class="w-full border-collapse min-w-[800px] md:min-w-full">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="p-4 text-left">Features</th>
+                                <th class="p-4 text-center bg-green-100">Classic</th>
+                                <th class="p-4 text-center bg-yellow-100">Premium</th>
+                                <th class="p-4 text-center bg-amber-100">Elite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Time Slot</td>
+                                <td class="p-4 text-center"><i class="fas fa-check text-green-600"></i> 2 hour slots</td>
+                                <td class="p-4 text-center"><i class="fas fa-check text-green-600"></i> 1.5 hour slots</td>
+                                <td class="p-4 text-center"><i class="fas fa-check text-green-600"></i> 30 min slots</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Free Delivery</td>
+                                <td class="p-4 text-center"><i class="fas fa-check text-green-600"></i> Yes</td>
+                                <td class="p-4 text-center"><i class="fas fa-check text-green-600"></i> Yes</td>
+                                <td class="p-4 text-center"><i class="fas fa-check text-green-600"></i> Yes</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Floor Delivery</td>
+                                <td class="p-4 text-center">Up to 2 floors free</td>
+                                <td class="p-4 text-center">Up to 3 floors free</td>
+                                <td class="p-4 text-center">Up to 7 floors free</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Society Entry</td>
+                                <td class="p-4 text-center">Chargeable</td>
+                                <td class="p-4 text-center">OTP/Pass free (5 min)</td>
+                                <td class="p-4 text-center"><i class="fas fa-crown text-yellow-500"></i> Free</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Menu Type</td>
+                                <td class="p-4 text-center">Fixed (15 days)</td>
+                                <td class="p-4 text-center">Fixed (15 days)</td>
+                                <td class="p-4 text-center">Selectable Meal Plan</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Items per Meal</td>
+                                <td class="p-4 text-center">5 items</td>
+                                <td class="p-4 text-center">6+ items</td>
+                                <td class="p-4 text-center">Premium items</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Payment Options</td>
+                                <td class="p-4 text-center">Prepaid/Postpaid</td>
+                                <td class="p-4 text-center">Prepaid/Postpaid</td>
+                                <td class="p-4 text-center">Prepaid/Postpaid</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Security Amount</td>
+                                <td class="p-4 text-center">-</td>
+                                <td class="p-4 text-center">₹999</td>
+                                <td class="p-4 text-center">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition hover:animate-pulse">
+                                <td class="p-4 font-semibold">Special Features</td>
+                                <td class="p-4 text-center">Fresh Food</td>
+                                <td class="p-4 text-center">Simple UI, Weekly/Monthly</td>
+                                <td class="p-4 text-center">Animated UI, Tracking</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 animate-fade-in-down">Contact Us</h2>
+                <p class="text-center text-gray-300 mb-12 animate-fade-in">We're here to help 24/7</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                    <!-- WhatsApp Contact Card -->
+                    <div class="bg-gradient-to-br from-green-600 to-green-700 p-8 rounded-2xl shadow-2xl transform transition hover:scale-105 hover:rotate-1 animate-slide-in-left hover:animate-wobble">
+                        <i class="fab fa-whatsapp text-7xl text-white mb-4 animate-bounce-slow"></i>
+                        <h3 class="text-3xl font-bold mb-4 text-white">Quick Connect</h3>
+                        <p class="text-white text-lg mb-6">Get instant response on WhatsApp</p>
+                        <div class="space-y-4">
+                            <a href="https://wa.me/c/919643217032" target="_blank" class="block bg-white text-green-700 px-6 py-4 rounded-xl font-bold hover:bg-gray-100 flex items-center justify-center text-lg transform transition hover:scale-105 hover:animate-pulse-strong">
+                                <i class="fab fa-whatsapp mr-2"></i>Browse Catalog
+                            </a>
+                            <a href="https://wa.me/message/VDQZDLE2MKBMH1" target="_blank" class="block bg-yellow-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-yellow-600 flex items-center justify-center text-lg transform transition hover:scale-105 hover:animate-pulse-strong">
+                                <i class="fab fa-whatsapp mr-2"></i>Chat with Team
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-xl animate-slide-in-right">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start transform transition hover:translate-x-2 hover:animate-swing">
+                                <i class="fas fa-map-marker-alt text-green-400 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-green-400">Address</h4>
+                                    <p class="text-gray-300">H.no 2, Block - B, Shanti Kunj, Sector 66, Haryana 122102</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start transform transition hover:translate-x-2 hover:animate-swing">
+                                <i class="fas fa-phone-alt text-green-400 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-green-400">Phone</h4>
+                                    <p class="text-gray-300">+91 9643217032</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start transform transition hover:translate-x-2 hover:animate-swing">
+                                <i class="fas fa-envelope text-green-400 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-green-400">Email</h4>
+                                    <p class="text-gray-300">dpd111111@zohomail.in</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start transform transition hover:translate-x-2 hover:animate-swing">
+                                <i class="fas fa-clock text-green-400 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-green-400">Working Hours</h4>
+                                    <p class="text-gray-300">Monday - Saturday: 8:00 AM - 10:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ELITE MODAL -->
+    <div id="eliteModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50" style="background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);">
+        <div class="elite-modal-content bg-gradient-to-br from-amber-400 via-yellow-400 to-amber-500 rounded-3xl max-w-4xl w-full relative overflow-hidden shadow-2xl border-4 border-yellow-300 animate-modal-pop">
+            
+            <!-- Animated Golden Background -->
+            <div class="absolute inset-0 pointer-events-none">
+                <i class="fas fa-crown absolute text-9xl text-yellow-300 opacity-10 animate-float-slow"></i>
+                <i class="fas fa-star absolute text-8xl text-yellow-300 opacity-10 animate-pulse-gold"></i>
+                <i class="fas fa-gem absolute text-7xl text-yellow-300 opacity-10 animate-spin-slow"></i>
+                <i class="fas fa-coins absolute text-8xl text-yellow-300 opacity-10 animate-bounce-slow"></i>
+                <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 50%, rgba(255,215,0,0.2) 0%, transparent 50%)"></div>
+            </div>
+            
+            <!-- Close Button -->
+            <button onclick="hideEliteModal()" class="absolute top-4 right-4 text-4xl text-white hover:text-yellow-200 z-20 transition-all duration-300 hover:rotate-90 hover:animate-spin-fast">
+                <i class="fas fa-times-circle"></i>
+            </button>
+            
+            <div class="relative z-10 p-8 md:p-12 text-center">
+                <!-- Elite Badge -->
+                <div class="inline-block mb-6 relative">
+                    <div class="absolute inset-0 bg-yellow-300 rounded-full blur-xl opacity-70 animate-pulse-gold"></div>
+                    <div class="relative bg-gradient-to-r from-yellow-600 to-amber-600 text-white px-8 py-3 rounded-full font-bold text-xl shadow-2xl border-2 border-yellow-300 animate-rainbow">
+                        <i class="fas fa-crown mr-2"></i> ELITE EXPERIENCE
+                    </div>
+                </div>
+                
+                <!-- Golden Title -->
+                <h2 class="text-5xl md:text-8xl font-black text-center mb-4 elite-gold-text animate-text-glow animate-heartbeat" style="color: #FFD700;">
+                    THE ELITE<br />WAY
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-center text-yellow-100 mb-8 bg-black bg-opacity-20 inline-block px-8 py-3 rounded-full animate-pulse-slow">
+                    <i class="fas fa-crown mr-2"></i> Just Call & Book • We Handle the Rest
+                </p>
+                
+                <!-- Elite Features Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="golden-feature-card animate-float-slow hover:animate-tada">
+                        <i class="fas fa-clock text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">30 Min Slots</h4>
+                        <p class="text-xs text-yellow-200">Selectable time</p>
+                    </div>
+                    <div class="golden-feature-card animate-float-slow delay-100 hover:animate-tada">
+                        <i class="fas fa-utensils text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">Selectable Meal</h4>
+                        <p class="text-xs text-yellow-200">Customize your plan</p>
+                    </div>
+                    <div class="golden-feature-card animate-float-slow delay-200 hover:animate-tada">
+                        <i class="fas fa-map-marker-alt text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">7 Floor Free</h4>
+                        <p class="text-xs text-yellow-200">Direct delivery</p>
+                    </div>
+                    <div class="golden-feature-card animate-float-slow delay-300 hover:animate-tada">
+                        <i class="fas fa-map-marked-alt text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">Free Entry</h4>
+                        <p class="text-xs text-yellow-200">Society pass free</p>
+                    </div>
+                    <div class="golden-feature-card animate-float-slow delay-400 hover:animate-tada">
+                        <i class="fas fa-truck text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">Live Tracking</h4>
+                        <p class="text-xs text-yellow-200">Track your delivery</p>
+                    </div>
+                    <div class="golden-feature-card animate-float-slow delay-500 hover:animate-tada">
+                        <i class="fas fa-mobile-alt text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">Animated UI</h4>
+                        <p class="text-xs text-yellow-200">Premium experience</p>
+                    </div>
+                    <div class="golden-feature-card animate-float-slow delay-600 hover:animate-tada">
+                        <i class="fas fa-credit-card text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">Prepaid/Postpaid</h4>
+                        <p class="text-xs text-yellow-200">Flexible payment</p>
+                    </div>
+                    <div class="golden-feature-card animate-float-slow delay-700 hover:animate-tada">
+                        <i class="fas fa-headset text-4xl text-yellow-300 mb-2"></i>
+                        <h4 class="font-bold text-white text-lg">Priority Support</h4>
+                        <p class="text-xs text-yellow-200">24/7 concierge</p>
+                    </div>
+                </div>
+                
+                <!-- WhatsApp Connect Button -->
+                <div class="text-center relative mb-6">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-72 h-72 bg-green-500 rounded-full opacity-20 animate-ping"></div>
+                        <div class="w-56 h-56 bg-green-400 rounded-full opacity-30 animate-ping delay-100"></div>
+                    </div>
+                    
+                    <a href="https://wa.me/message/VDQZDLE2MKBMH1" target="_blank" class="relative inline-block bg-gradient-to-r from-green-500 to-green-600 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black text-xl md:text-2xl hover:from-green-600 hover:to-green-700 transform transition-all duration-500 hover:scale-110 hover:rotate-2 hover:animate-tada shadow-2xl border-4 border-white">
+                        <i class="fab fa-whatsapp mr-3 text-3xl md:text-4xl animate-bounce-slow"></i>
+                        BOOK ELITE NOW
+                        <i class="fas fa-crown ml-3 text-2xl md:text-3xl animate-pulse-gold"></i>
+                    </a>
+                </div>
+                
+                <!-- BACK TO HOME BUTTON -->
+                <div class="mt-4">
+                    <button onclick="hideEliteModal()" class="bg-white text-amber-600 px-6 md:px-8 py-3 rounded-full font-bold text-lg hover:bg-yellow-100 transition-all duration-300 hover:scale-110 hover:rotate-1 hover:animate-shake shadow-lg border-2 border-amber-400">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Home Page
+                    </button>
+                </div>
+                
+                <p class="text-center text-yellow-200 mt-4 text-sm animate-pulse-slow">
+                    ⚡ Response within 2 minutes • Just call & we'll handle everything
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <h3 class="text-xl md:text-2xl font-bold flex items-center justify-center md:justify-start">
+                        <i class="fas fa-utensils mr-2 text-yellow-400 animate-spin-slow"></i>
+                        Classic Tiffin by Navovia
+                    </h3>
+                    <p class="text-sm text-gray-400">Fresh meals, delivered with love</p>
+                </div>
+                
+                <div class="flex flex-wrap justify-center space-x-4 md:space-x-6">
+                    <a href="#" class="hover:text-yellow-400 transition hover:scale-110 hover:animate-pulse">Home</a>
+                    <a href="#plans" class="hover:text-yellow-400 transition hover:scale-110 hover:animate-pulse">Plans</a>
+                    <a href="#menu" class="hover:text-yellow-400 transition hover:scale-110 hover:animate-pulse">Menu</a>
+                    <a href="#contact" class="hover:text-yellow-400 transition hover:scale-110 hover:animate-pulse">Contact</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-6 pt-6 text-center text-sm text-gray-500">
+                <p>&copy; 2025 Classic Tiffin by Navovia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
