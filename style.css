@@ -17,6 +17,29 @@ html {
     scroll-behavior: smooth;
 }
 
+/* ========== BREAKFAST ORANGE FIX ========== */
+.breakfast-menu {
+    color: #9a3412 !important;  /* Dark orange text */
+    font-weight: 500;
+}
+
+/* Lunch and dinner colors */
+.lunch-menu {
+    color: #166534 !important;  /* Dark green */
+    font-weight: 500;
+}
+
+.dinner-menu {
+    color: #1e40af !important;  /* Dark blue */
+    font-weight: 500;
+}
+
+/* Menu card text */
+.menu-card p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
 /* ========== SOLID ANIMATIONS ========== */
 
 /* FADE ANIMATIONS */

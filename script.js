@@ -4,6 +4,93 @@ function toggleMobileMenu() {
     menu.classList.toggle('hidden');
 }
 
+// ========== LOAD MENU FROM LOCAL STORAGE ==========
+function loadTodaysMenu() {
+    // Default menu
+    let breakfast = "Poha, Fresh Fruits, Masala Tea";
+    let lunch = "Dal Tadka, Jeera Rice, Mix Veg";
+    let dinner = "Paneer Butter Masala, Naan, Salad";
+    
+    // Load from localStorage if available
+    if (localStorage.getItem('todayBreakfast')) {
+        breakfast = localStorage.getItem('todayBreakfast');
+    }
+    if (localStorage.getItem('todayLunch')) {
+        lunch = localStorage.getItem('todayLunch');
+    }
+    if (localStorage.getItem('todayDinner')) {
+        dinner = localStorage.getItem('todayDinner');
+    }
+    
+    document.getElementById('todays-breakfast').textContent = breakfast;
+    document.getElementById('todays-lunch').textContent = lunch;
+    document.getElementById('todays-dinner').textContent = dinner;
+}
+
+// ========== SHOW WEEKLY MENU ==========
+function showWeeklyMenu(type) {
+    const modal = document.getElementById('weeklyMenuModal');
+    const title = document.getElementById('weekly-menu-title');
+    const content = document.getElementById('weekly-menu-content');
+    
+    // Set title
+    if (type === 'breakfast') title.innerHTML = '<i class="fas fa-sun mr-2"></i>Weekly Breakfast Menu';
+    else if (type === 'lunch') title.innerHTML = '<i class="fas fa-laptop-house mr-2"></i>Weekly Lunch Menu';
+    else title.innerHTML = '<i class="fas fa-moon mr-2"></i>Weekly Dinner Menu';
+    
+    // Get days
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    let html = '';
+    
+    days.forEach(day => {
+        let menu = '';
+        if (type === 'breakfast') {
+            menu = localStorage.getItem(`breakfast${day}`) || 
+                   (day === 'Sunday' ? 'Poha, Jalebi, Tea' :
+                    day === 'Monday' ? 'Aloo Paratha, Dahi, Tea' :
+                    day === 'Tuesday' ? 'Chole Bhature, Tea' :
+                    day === 'Wednesday' ? 'Idli, Sambhar, Coconut Chutney' :
+                    day === 'Thursday' ? 'Masala Dosa, Sambhar, Chutney' :
+                    day === 'Friday' ? 'Poori, Aloo Sabzi, Halwa' :
+                    'Sandwich, Juice, Tea');
+        } else if (type === 'lunch') {
+            menu = localStorage.getItem(`lunch${day}`) ||
+                   (day === 'Sunday' ? 'Chole, Puri, Rice, Salad' :
+                    day === 'Monday' ? 'Rajma, Rice, Salad, Raita' :
+                    day === 'Tuesday' ? 'Kadhi, Rice, Papad, Salad' :
+                    day === 'Wednesday' ? 'Aloo Matar, Rice, Roti, Salad' :
+                    day === 'Thursday' ? 'Mix Veg, Dal, Rice, Roti' :
+                    day === 'Friday' ? 'Kadhai Paneer, Butter Naan, Rice' :
+                    'Biryani, Raita, Salad');
+        } else {
+            menu = localStorage.getItem(`dinner${day}`) ||
+                   (day === 'Sunday' ? 'Paneer Butter Masala, Naan, Salad' :
+                    day === 'Monday' ? 'Dal Makhani, Tandoori Roti, Salad' :
+                    day === 'Tuesday' ? 'Shahi Paneer, Rice, Roti, Salad' :
+                    day === 'Wednesday' ? 'Malai Kofta, Naan, Rice, Salad' :
+                    day === 'Thursday' ? 'Kadhai Chicken, Rumali Roti, Onion' :
+                    day === 'Friday' ? 'Fish Curry, Rice, Salad' :
+                    'Veg Biryani, Raita, Salad');
+        }
+        
+        html += `
+            <div class="bg-white rounded-lg shadow-md p-4 border-l-4 ${type === 'breakfast' ? 'border-orange-400' : type === 'lunch' ? 'border-green-400' : 'border-blue-400'}">
+                <h3 class="font-bold text-lg mb-2 ${type === 'breakfast' ? 'text-orange-600' : type === 'lunch' ? 'text-green-600' : 'text-blue-600'}">${day}</h3>
+                <p class="text-gray-700">${menu}</p>
+            </div>
+        `;
+    });
+    
+    content.innerHTML = html;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function hideWeeklyMenu() {
+    document.getElementById('weeklyMenuModal').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
 // ========== PLAN DATA ==========
 const planData = {
     classic: {
@@ -86,7 +173,7 @@ function loadPlans() {
     container.appendChild(createGoldenEliteCard());
 }
 
-// ========== CREATE PLAN CARD (Classic & Premium) ==========
+// ========== CREATE PLAN CARD ==========
 function createPlanCard(planType) {
     const plan = planData[planType];
     const card = document.createElement('div');
@@ -196,7 +283,7 @@ function createGoldenEliteCard() {
     return card;
 }
 
-// ========== SHOW PLAN DETAILS (Classic & Premium) ==========
+// ========== SHOW PLAN DETAILS ==========
 function showPlanDetails(planType) {
     const plan = planData[planType];
     const detailsDiv = document.getElementById('selected-plan-details');
@@ -287,19 +374,6 @@ function createGoldenConfetti() {
             setTimeout(() => confetti.remove(), 5000);
         }, i * 30);
     }
-}
-
-// ========== LOAD TODAY'S MENU ==========
-function loadTodaysMenu() {
-    const menus = {
-        breakfast: "Poha, Fresh Fruits, Masala Tea",
-        lunch: "Dal Tadka, Jeera Rice, Mix Veg",
-        dinner: "Paneer Butter Masala, Naan, Salad"
-    };
-    
-    document.getElementById('todays-breakfast').textContent = menus.breakfast;
-    document.getElementById('todays-lunch').textContent = menus.lunch;
-    document.getElementById('todays-dinner').textContent = menus.dinner;
 }
 
 // ========== INITIALIZE ==========

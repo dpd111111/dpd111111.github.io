@@ -42,7 +42,7 @@
 
     <!-- Main Content -->
     <div id="main-content">
-        <!-- Hero Section with Enhanced Animations -->
+        <!-- Hero Section -->
         <section class="hero-section bg-gradient-to-r from-green-600 via-green-500 to-yellow-500 text-white py-16 md:py-24 relative overflow-hidden">
             <div class="absolute inset-0 opacity-10">
                 <i class="fas fa-utensils absolute text-8xl top-10 left-10 animate-float"></i>
@@ -77,9 +77,9 @@
                             <h3 class="text-2xl font-bold text-white">Breakfast</h3>
                         </div>
                         <div class="p-6">
-                            <p class="text-gray-700 text-lg mb-4" id="todays-breakfast">Loading...</p>
-                            <a href="https://example.com/breakfast-menu" target="_blank" class="block w-full bg-orange-500 text-white py-3 rounded-lg font-bold hover:bg-orange-600 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
-                                <i class="fas fa-external-link-alt mr-2 animate-pulse"></i>View Full Breakfast Menu
+                            <p class="text-gray-700 text-lg mb-4 breakfast-menu" id="todays-breakfast">Loading...</p>
+                            <a href="#" onclick="showWeeklyMenu('breakfast')" class="block w-full bg-orange-500 text-white py-3 rounded-lg font-bold hover:bg-orange-600 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
+                                <i class="fas fa-calendar-alt mr-2 animate-pulse"></i>View Weekly Breakfast Menu
                             </a>
                             <p class="text-sm text-gray-500 mt-2 animate-fade-in">7:00 AM - 9:00 AM</p>
                         </div>
@@ -93,9 +93,9 @@
                             <h3 class="text-2xl font-bold text-white">Lunch</h3>
                         </div>
                         <div class="p-6">
-                            <p class="text-gray-700 text-lg mb-4" id="todays-lunch">Loading...</p>
-                            <a href="https://example.com/lunch-menu" target="_blank" class="block w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
-                                <i class="fas fa-external-link-alt mr-2 animate-pulse"></i>View Full Lunch Menu
+                            <p class="text-gray-700 text-lg mb-4 lunch-menu" id="todays-lunch">Loading...</p>
+                            <a href="#" onclick="showWeeklyMenu('lunch')" class="block w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
+                                <i class="fas fa-calendar-alt mr-2 animate-pulse"></i>View Weekly Lunch Menu
                             </a>
                             <p class="text-sm text-gray-500 mt-2 animate-fade-in">12:00 PM - 2:00 PM</p>
                         </div>
@@ -110,9 +110,9 @@
                             <h3 class="text-2xl font-bold text-white">Dinner</h3>
                         </div>
                         <div class="p-6">
-                            <p class="text-gray-700 text-lg mb-4" id="todays-dinner">Loading...</p>
-                            <a href="https://example.com/dinner-menu" target="_blank" class="block w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
-                                <i class="fas fa-external-link-alt mr-2 animate-pulse"></i>View Full Dinner Menu
+                            <p class="text-gray-700 text-lg mb-4 dinner-menu" id="todays-dinner">Loading...</p>
+                            <a href="#" onclick="showWeeklyMenu('dinner')" class="block w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 text-center transform transition hover:scale-105 hover:shadow-lg hover:animate-shake">
+                                <i class="fas fa-calendar-alt mr-2 animate-pulse"></i>View Weekly Dinner Menu
                             </a>
                             <p class="text-sm text-gray-500 mt-2 animate-fade-in">7:00 PM - 9:00 PM</p>
                         </div>
@@ -127,7 +127,7 @@
                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 animate-fade-in-down">Our Subscription Plans</h2>
                 <p class="text-center text-gray-600 mb-12 animate-fade-in">Choose the plan that fits your lifestyle</p>
                 
-                <!-- Plan Cards Container - 3 cards side by side -->
+                <!-- Plan Cards Container -->
                 <div id="plans-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
                     <!-- Plans will be loaded dynamically -->
                 </div>
@@ -138,6 +138,39 @@
                 </div>
             </div>
         </section>
+
+        <!-- Weekly Menu Modal -->
+        <div id="weeklyMenuModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50" style="background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);">
+            <div class="bg-gradient-to-br from-white to-gray-100 rounded-3xl max-w-4xl w-full relative overflow-hidden shadow-2xl border-4 border-green-400 animate-modal-pop">
+                
+                <!-- Close Button -->
+                <button onclick="hideWeeklyMenu()" class="absolute top-4 right-4 text-4xl text-gray-600 hover:text-green-600 z-20 transition-all duration-300 hover:rotate-90 hover:animate-spin-fast">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+                
+                <div class="relative z-10 p-8 md:p-12">
+                    <div class="text-center mb-6">
+                        <div class="inline-block bg-green-600 text-white px-6 py-2 rounded-full font-bold text-xl mb-4">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span id="weekly-menu-title">Weekly Menu</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">7 Days Special Menu</h2>
+                        <p class="text-gray-600">Fresh homemade food, delivered daily</p>
+                    </div>
+                    
+                    <div id="weekly-menu-content" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Menu will be loaded here -->
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button onclick="hideWeeklyMenu()" class="bg-green-600 text-white px-8 py-3 rounded-full font-bold hover:bg-green-700 transition-all duration-300 hover:scale-105 shadow-lg">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Features Comparison Section -->
         <section class="py-16 bg-white">
@@ -409,6 +442,9 @@
             
             <div class="border-t border-gray-800 mt-6 pt-6 text-center text-sm text-gray-500">
                 <p>&copy; 2025 Classic Tiffin by Navovia. All rights reserved.</p>
+                <p class="mt-2">
+                    <a href="admin.html" class="text-gray-600 hover:text-green-400 text-xs">🔒 Admin</a>
+                </p>
             </div>
         </div>
     </footer>
