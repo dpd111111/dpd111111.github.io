@@ -1,9 +1,10 @@
-// menu-sync.js - Menu Synchronization with Main Website
+// menu-sync.js - Menu Synchronization with Main Website (FIXED)
 
 // ========== MENU SYNC CONFIGURATION ==========
 const MenuSync = {
     // Initialize sync
     init: function() {
+        console.log('MenuSync initialized');
         this.loadFromLocalStorage();
         this.applyPlanVisibility();
         this.startAutoSync();
@@ -12,30 +13,40 @@ const MenuSync = {
     
     // Load menu from localStorage
     loadFromLocalStorage: function() {
+        console.log('Loading menu from localStorage');
+        
         const today = new Date();
         const dayName = today.toLocaleDateString('en-US', { weekday: 'long' });
         
-        // Set today's menu based on day
+        // Get menu elements
         const breakfastEl = document.getElementById('todays-breakfast');
         const lunchEl = document.getElementById('todays-lunch');
         const dinnerEl = document.getElementById('todays-dinner');
         
+        // Set today's menu based on localStorage
         if (breakfastEl) {
-            breakfastEl.textContent = localStorage.getItem(`breakfast${dayName}`) || 
-                                      localStorage.getItem('todayBreakfast') || 
-                                      'Poha, Fresh Fruits, Masala Tea';
+            // Try to get from admin saved data
+            const savedBreakfast = localStorage.getItem(`breakfast${dayName}`) || 
+                                   localStorage.getItem('todayBreakfast');
+            
+            breakfastEl.textContent = savedBreakfast || 'Poha, Fresh Fruits, Masala Tea';
+            console.log('Breakfast set to:', breakfastEl.textContent);
         }
             
         if (lunchEl) {
-            lunchEl.textContent = localStorage.getItem(`lunch${dayName}`) || 
-                                 localStorage.getItem('todayLunch') || 
-                                 'Dal Tadka, Jeera Rice, Mix Veg';
+            const savedLunch = localStorage.getItem(`lunch${dayName}`) || 
+                              localStorage.getItem('todayLunch');
+            
+            lunchEl.textContent = savedLunch || 'Dal Tadka, Jeera Rice, Mix Veg';
+            console.log('Lunch set to:', lunchEl.textContent);
         }
             
         if (dinnerEl) {
-            dinnerEl.textContent = localStorage.getItem(`dinner${dayName}`) || 
-                                  localStorage.getItem('todayDinner') || 
-                                  'Paneer Butter Masala, Naan, Salad';
+            const savedDinner = localStorage.getItem(`dinner${dayName}`) || 
+                               localStorage.getItem('todayDinner');
+            
+            dinnerEl.textContent = savedDinner || 'Paneer Butter Masala, Naan, Salad';
+            console.log('Dinner set to:', dinnerEl.textContent);
         }
             
         // Apply colors
@@ -69,37 +80,56 @@ const MenuSync = {
     
     // Start auto-sync listener
     startAutoSync: function() {
+        console.log('Starting auto-sync...');
+        
         // Check for sync trigger from admin panel
         window.addEventListener('storage', (e) => {
-            if (e.key === 'menuSyncTrigger') {
+            console.log('Storage event detected:', e.key);
+            
+            if (e.key === 'menuSyncTrigger' || 
+                e.key.startsWith('breakfast') || 
+                e.key.startsWith('lunch') || 
+                e.key.startsWith('dinner') ||
+                e.key === 'todayBreakfast' ||
+                e.key === 'todayLunch' ||
+                e.key === 'todayDinner') {
+                
+                console.log('Menu changed, reloading...');
                 this.loadFromLocalStorage();
                 this.applyPlanVisibility();
                 this.showNotification('Menu updated from admin panel!');
             }
         });
         
-        // Auto-refresh menu every hour
+        // Auto-refresh menu every 30 seconds
         setInterval(() => {
             this.loadFromLocalStorage();
-        }, 3600000);
+        }, 30000);
     },
     
     // Listen for changes in localStorage
     listenForChanges: function() {
-        // Override localStorage.setItem to detect changes
+        // Save original setItem
         const originalSetItem = localStorage.setItem;
         
+        // Override setItem to dispatch custom event
         localStorage.setItem = function(key, value) {
+            console.log('localStorage.setItem called:', key, value);
+            
+            // Call original
+            originalSetItem.apply(this, arguments);
+            
+            // Dispatch custom event
             const event = new Event('localStorageChange');
             event.key = key;
             event.newValue = value;
-            document.dispatchEvent(event);
-            
-            originalSetItem.apply(this, arguments);
+            window.dispatchEvent(event);
         };
         
-        // Update menu when localStorage changes
-        document.addEventListener('localStorageChange', (e) => {
+        // Listen for custom event
+        window.addEventListener('localStorageChange', (e) => {
+            console.log('localStorageChange event:', e.key);
+            
             if (e.key.startsWith('breakfast') || 
                 e.key.startsWith('lunch') || 
                 e.key.startsWith('dinner') ||
@@ -132,8 +162,10 @@ const MenuSync = {
         }, 3000);
     },
     
-    // Apply plan visibility (FIXED)
+    // Apply plan visibility
     applyPlanVisibility: function() {
+        console.log('Applying plan visibility...');
+        
         // Small delay to ensure plan cards are loaded
         setTimeout(() => {
             const showClassic = localStorage.getItem('showClassic') !== 'false';
@@ -142,63 +174,40 @@ const MenuSync = {
             
             console.log('Visibility settings:', { showClassic, showPremium, showElite });
             
-            // Find plan cards
+            // Find all plan cards
             const planCards = document.querySelectorAll('.plan-card');
+            console.log('Found plan cards:', planCards.length);
             
-            if (planCards.length >= 3) {
-                // Classic plan (usually first card)
-                if (planCards[0]) {
-                    planCards[0].style.display = showClassic ? 'block' : 'none';
-                }
+            planCards.forEach((card, index) => {
+                const cardText = card.textContent || '';
+                console.log(`Card ${index} text:`, cardText.substring(0, 50));
                 
-                // Premium plan (usually second card)
-                if (planCards[1]) {
-                    planCards[1].style.display = showPremium ? 'block' : 'none';
+                if (cardText.includes('Classic') || cardText.includes('classic')) {
+                    console.log('Classic card found');
+                    card.style.display = showClassic ? 'block' : 'none';
+                } else if (cardText.includes('Premium') || cardText.includes('premium')) {
+                    console.log('Premium card found');
+                    card.style.display = showPremium ? 'block' : 'none';
+                } else if (cardText.includes('ELITE') || cardText.includes('Elite') || cardText.includes('Crown')) {
+                    console.log('Elite card found');
+                    card.style.display = showElite ? 'block' : 'none';
                 }
-                
-                // Elite plan (usually third card)
-                if (planCards[2]) {
-                    planCards[2].style.display = showElite ? 'block' : 'none';
-                }
-            }
-            
-            // Also try to find by color/icon if above fails
-            if (planCards.length < 3) {
-                this.findPlansByClass();
-            }
-        }, 500);
-    },
-    
-    // Fallback method to find plans by their classes
-    findPlansByClass: function() {
-        const showClassic = localStorage.getItem('showClassic') !== 'false';
-        const showPremium = localStorage.getItem('showPremium') !== 'false';
-        const showElite = localStorage.getItem('showElite') !== 'false';
-        
-        // Find all plan cards
-        document.querySelectorAll('.plan-card').forEach(card => {
-            const cardText = card.textContent || '';
-            
-            if (cardText.includes('Classic') || cardText.includes('classic')) {
-                card.style.display = showClassic ? 'block' : 'none';
-            } else if (cardText.includes('Premium') || cardText.includes('premium')) {
-                card.style.display = showPremium ? 'block' : 'none';
-            } else if (cardText.includes('ELITE') || cardText.includes('Elite')) {
-                card.style.display = showElite ? 'block' : 'none';
-            }
-        });
+            });
+        }, 1000);
     }
 };
 
 // Initialize menu sync when page loads
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, initializing MenuSync...');
     MenuSync.init();
-    
-    // Check visibility every 5 seconds (to ensure it applies)
-    setInterval(() => {
-        MenuSync.applyPlanVisibility();
-    }, 5000);
 });
+
+// Also initialize immediately if DOM is already loaded
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    console.log('Document already ready, initializing MenuSync...');
+    setTimeout(() => MenuSync.init(), 100);
+}
 
 // Export for use in other files
 window.MenuSync = MenuSync;
